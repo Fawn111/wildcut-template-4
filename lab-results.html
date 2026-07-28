@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab results — Wildcut</title>
+<meta name="description" content="Every Wildcut certificate of analysis.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">LAB RESULTS</li>
+    </ol>
+  </nav>  <header class="reveal pt-4 pb-12 lg:pb-16">
+    <p class="font-mono text-[11px] tracking-[0.2em] text-acid mb-4">07 / TRANSPARENCY</p>
+    <h1 class="font-display text-[13vw] sm:text-[68px] lg:text-[84px] leading-[0.86] tracking-tight">EVERY BATCH,<br>TESTED.</h1>
+    <p class="text-[16px] text-ash mt-6 max-w-xl leading-relaxed">Full panel on everything, going back to Drop 001. Search by batch or by cut.</p>
+  </header>  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <p class="font-mono text-[11px] tracking-wider text-ash"><span data-coa-count>0</span> CERTIFICATES</p>
+    <div class="flex items-center gap-3 bg-smoke border border-edge rounded-full pl-5 pr-2 py-2 focus-within:border-acid transition w-full sm:w-80">
+      <label for="cq" class="sr-only">Search</label>
+      <input id="cq" type="search" data-coa-search placeholder="Batch or cut" class="flex-1 bg-transparent text-[13px] text-bone outline-none">
+    </div>
+  </div>
+  <div data-coa-list class="rounded-xl border border-edge overflow-hidden mb-20"></div>
+
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var esc = WC.util.esc, q = '';
+  function rows() {
+    return (WC.products || []).filter(function (p) { return p.thc || p.cbd; }).map(function (p) {
+      var mg = p.category === 'edibles';
+      return { batch: 'WC-' + p.drop + '-' + p.id.toUpperCase(), p: p,
+               thc: p.thc + (mg ? 'mg' : '%'), cbd: p.cbd + (mg ? 'mg' : '%') };
+    });
+  }
+  function render() {
+    var list = rows().filter(function (r) {
+      return !q || (r.batch + ' ' + r.p.name).toLowerCase().indexOf(q.toLowerCase()) > -1; });
+    document.querySelector('[data-coa-count]').textContent = list.length;
+    document.querySelector('[data-coa-list]').innerHTML = list.length ? list.map(function (r, i) {
+      return '<div class="flex flex-wrap items-center gap-5 px-6 py-4' + (i ? ' border-t border-edge' : '') + '">' +
+        '<a href="product.html?p=' + r.p.slug + '" class="flex items-center gap-4 min-w-0 flex-1 group">' +
+          '<span class="w-11 h-11 rounded-lg bg-bone grid place-items-center shrink-0 overflow-hidden">' +
+          '<span class="w-full h-full grid place-items-center shot"><img src="' + r.p.img + '" alt="" class="w-[80%] h-[80%] object-contain"></span></span>' +
+          '<span class="min-w-0"><span class="block text-[14px] font-bold text-bone truncate group-hover:text-acid transition">' + esc(r.p.name) + ' &middot; ' + esc(r.p.size) + '</span>' +
+          '<span class="block font-mono text-[10px] text-ash">' + r.batch + '</span></span></a>' +
+        '<div class="flex gap-7 font-mono text-[10px] shrink-0">' +
+          '<div><p class="text-ash">THC</p><p class="text-bone text-[13px] mt-0.5">' + r.thc + '</p></div>' +
+          '<div><p class="text-ash">CBD</p><p class="text-bone text-[13px] mt-0.5">' + r.cbd + '</p></div></div>' +
+        '<span class="px-3 py-1 rounded-full bg-acid text-void font-mono text-[10px] font-bold shrink-0">PASS</span></div>';
+    }).join('') : '<p class="px-6 py-16 text-center text-sm text-ash">Nothing matches that.</p>';
+  }
+  document.querySelector('[data-coa-search]').addEventListener('input', function (e) { q = e.target.value; render(); });
+  render();
+});
+</script>
+</body>
+</html>

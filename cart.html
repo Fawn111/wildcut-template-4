@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your bag — Wildcut</title>
+<meta name="description" content="Review your Wildcut bag.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">BAG</li>
+    </ol>
+  </nav>  <h1 class="font-display text-[13vw] sm:text-[68px] leading-[0.86] tracking-tight pt-4 pb-10">YOUR BAG</h1>
+  <div data-cart-empty class="hidden text-center py-24">
+    <p class="font-display text-5xl text-bone mb-4">NOTHING IN HERE</p>
+    <p class="text-[15px] text-ash mb-9 max-w-sm mx-auto">Drop 014 is live. It will not be for long.</p>
+    <a href="shop.html" class="inline-flex h-14 px-8 items-center rounded-full bg-acid text-void text-[15px] font-bold">Shop the drop</a>
+  </div>
+  <div data-cart-filled class="hidden grid lg:grid-cols-[1fr_360px] gap-10 pb-20">
+    <div class="rounded-xl border border-edge px-7"><div data-cart-lines></div></div>
+    <aside class="lg:sticky lg:top-28 lg:self-start space-y-4">
+      <div class="rounded-xl border border-edge p-7">
+        <p class="font-display text-2xl mb-6">SUMMARY</p>
+        <div class="mb-6"><p data-free-msg class="text-2xs text-ash mb-2.5"></p>
+          <div class="meter"><span data-free-fill style="width:0%;background:#A8FF3E"></span></div></div>
+        <dl class="space-y-3 text-sm text-ash">
+          <div class="flex justify-between"><dt>Subtotal</dt><dd data-cart-subtotal class="text-bone font-bold">$0</dd></div>
+          <div class="flex justify-between"><dt>Shipping</dt><dd data-cart-ship class="text-bone font-bold">Free</dd></div>
+          <div class="flex justify-between pt-4 border-t border-edge text-lg"><dt class="text-bone font-bold">Total</dt><dd data-cart-total class="text-acid font-bold">$0</dd></div>
+        </dl>
+        <a href="checkout.html" class="flex items-center justify-center w-full h-14 mt-7 rounded-full bg-acid text-void text-[15px] font-bold hover:bg-bone transition">Checkout</a>
+        <a href="shop.html" class="flex items-center justify-center w-full h-13 py-4 mt-3 rounded-full border border-edge text-sm font-bold hover:border-acid transition">Keep shopping</a>
+      </div>
+      <div class="rounded-xl border border-edge p-6">
+        <p class="font-mono text-[10px] tracking-[0.14em] text-acid mb-2">HEADS UP</p>
+        <p class="text-2xs text-ash leading-relaxed">Bagging something does not hold it. Drops sell out and the bag does not reserve stock.</p></div>
+    </aside>
+  </div>
+
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+</body>
+</html>

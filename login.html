@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — Wildcut</title>
+<meta name="description" content="Sign in at Wildcut">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+</main>
+<div class="grid lg:grid-cols-2 min-h-screen">
+  <section class="relative hidden lg:flex flex-col justify-between p-12 border-r border-edge">
+    <a href="index.html" class="flex items-baseline gap-2" aria-label="Wildcut home">
+      <span class="font-display text-[26px] leading-none tracking-tight">WILDCUT</span>
+      <span class="text-[9px] font-bold tracking-[0.28em] text-acid">SMALL BATCH</span></a>
+    <div class="max-w-sm">
+      <h2 class="font-display text-[64px] leading-[0.88] tracking-tight">GOOD TO<br>SEE YOU.</h2>
+      <p class="text-[15px] text-ash mt-6 leading-relaxed">Your order history, your saved cuts, and first shout on every drop.</p>
+      <ul class="space-y-3 mt-9"><li class="flex items-start gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-acid shrink-0"></span><span class="text-[14px] text-ash leading-relaxed">Reorder anything from a past drop in one tap</span></li><li class="flex items-start gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-acid shrink-0"></span><span class="text-[14px] text-ash leading-relaxed">Saved cuts follow you between devices</span></li><li class="flex items-start gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-acid shrink-0"></span><span class="text-[14px] text-ash leading-relaxed">Drop emails land before the public list</span></li></ul>
+    </div>
+    <p class="font-mono text-[10px] tracking-wider text-ash">21+ ONLY &middot; ONE FARM &middot; SIX CUTS</p>
+  </section>
+  <section class="flex items-center justify-center p-6 sm:p-10 lg:p-14">
+    <div class="w-full max-w-sm">
+      <a href="index.html" class="flex lg:hidden items-baseline gap-2 mb-10" aria-label="Wildcut home">
+        <span class="font-display text-[26px] leading-none">WILDCUT</span></a>
+      <h1 class="font-display text-4xl mb-3">SIGN IN</h1>
+      <p class="text-sm text-ash mb-9">No account? <a href="register.html" class="text-acid font-bold hover:underline">Make one</a> &mdash; takes ten seconds.</p>
+      <form data-demo-signin class="space-y-5">
+        <div><label for="email" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">EMAIL</label>
+          <input id="email" type="email" required placeholder="you@email.com" class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+        <div><label for="pw" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">PASSWORD</label>
+          <input id="pw" type="password" required placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+        <div class="flex items-center justify-between">
+          <label class="flex items-center gap-2.5 text-[13px] text-ash cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded"> Keep me in</label>
+          <a href="forgot-password.html" class="text-[13px] font-bold text-acid hover:underline">Forgot?</a></div>
+        <button type="submit" class="w-full h-14 rounded-full bg-acid text-void text-[15px] font-bold hover:bg-bone transition">Sign in</button>
+      </form>
+      <p class="text-2xs text-ash mt-7 leading-relaxed">Demo build &mdash; any well-formed email signs you in and no password is checked.</p>
+    </div>
+  </section>
+</div>
+<main class="hidden">
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var f = document.querySelector('[data-demo-signin]'); if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    WC.session.signIn({ email: document.getElementById('email').value });
+    location.href = new URLSearchParams(location.search).get('next') || 'account-dashboard.html';
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stockists — Wildcut</title>
+<meta name="description" content="Shops that carry Wildcut.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans" data-nav="stockists">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">STOCKISTS</li>
+    </ol>
+  </nav>  <header class="reveal pt-4 pb-12 lg:pb-16">
+    <p class="font-mono text-[11px] tracking-[0.2em] text-acid mb-4">06 / FIND IT</p>
+    <h1 class="font-display text-[13vw] sm:text-[68px] lg:text-[84px] leading-[0.86] tracking-tight">ON SHELVES</h1>
+    <p class="text-[16px] text-ash mt-6 max-w-xl leading-relaxed">We ship direct anywhere it is legal. These are the shops we trust to carry us.</p>
+  </header>  <div data-stockist-grid class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-14"></div>
+  <div class="rounded-xl border border-edge p-9 mb-20">
+    <p class="font-display text-3xl mb-3">NOT NEAR ONE?</p>
+    <p class="text-[15px] text-ash leading-relaxed max-w-lg mb-7">We ship direct, tracked, within a working day. Free over $150. Someone 21 or over has to sign for it.</p>
+    <div class="flex flex-wrap gap-3">
+      <a href="shop.html" class="inline-flex items-center gap-2 h-13 py-4 px-7 rounded-full bg-acid text-void text-[14px] font-bold hover:bg-bone transition">Shop direct
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      <a href="contact.html" class="inline-flex items-center h-13 py-4 px-7 rounded-full border border-edge text-[14px] font-bold hover:border-acid transition">Stock us</a>
+    </div>
+  </div>
+
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var esc = WC.util.esc;
+  document.querySelector('[data-stockist-grid]').innerHTML = (WC.stockists || []).map(function (s) {
+    return '<a href="' + s.url + '" class="reveal group flex flex-col rounded-xl border border-edge p-7 hover:border-acid transition-colors">' +
+      '<span class="font-mono text-[10px] tracking-[0.14em] text-acid">' + s.kind.toUpperCase() + '</span>' +
+      '<span class="font-display text-3xl leading-none mt-3 group-hover:text-acid transition-colors">' + esc(s.name).toUpperCase() + '</span>' +
+      '<span class="text-[14px] text-ash mt-2.5">' + esc(s.city) + '</span>' +
+      '<span class="inline-flex items-center gap-2 font-mono text-[11px] text-ash mt-6 group-hover:text-acid group-hover:gap-3 transition-all">VISIT' +
+      '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>';
+  }).join('');
+  if (WC.reveal) WC.reveal();
+});
+</script>
+</body>
+</html>

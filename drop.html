@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drop — Wildcut</title>
+<meta name="description" content="Everything released in this Wildcut drop.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans" data-nav="shop">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li><a href="drops.html" class="hover:text-acid transition">DROPS</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">DROP</li>
+    </ol>
+  </nav>  <header class="reveal pt-4 pb-12">
+    <p data-d-status class="font-mono text-[11px] tracking-[0.2em] text-acid mb-4">LIVE</p>
+    <h1 data-d-name class="font-display text-[16vw] sm:text-[96px] leading-[0.84] tracking-tight">DROP 014</h1>
+    <div class="flex flex-wrap gap-x-12 gap-y-4 mt-8">
+      <div><p class="font-mono text-[11px] text-ash">RELEASED</p><p data-d-date class="text-[16px] text-bone mt-1"></p></div>
+      <div><p class="font-mono text-[11px] text-ash">CUTS IN THIS DROP</p><p data-d-count class="text-[16px] text-bone mt-1"></p></div>
+      <div><p class="font-mono text-[11px] text-ash">STATUS</p><p data-d-note class="text-[16px] text-bone mt-1"></p></div>
+    </div>
+  </header>
+  <div data-shop-grid data-lock="drop:@d" data-page-size="16" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 pb-20"></div>
+
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script src="assets/js/shop.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var $ = WC.util.$;
+  var d = WC.session.drop(WC.util.param('d')) || WC.session.current();
+  var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var dt = d.date.split('-');
+  document.title = 'Drop ' + d.id + ' — Wildcut';
+  $('[data-d-name]').textContent = 'DROP ' + d.id;
+  $('[data-d-status]').textContent = d.status.toUpperCase();
+  $('[data-d-status]').className = 'font-mono text-[11px] tracking-[0.2em] mb-4 ' +
+    (d.status === 'live' ? 'text-acid' : d.status === 'low' ? 'text-ember' : 'text-ash');
+  $('[data-d-date]').textContent = dt[2] + ' ' + M[+dt[1] - 1] + ' ' + dt[0];
+  $('[data-d-count]').textContent = (WC.products || []).filter(function (p) { return p.drop === d.id; }).length;
+  $('[data-d-note]').textContent = d.note;
+});
+</script>
+</body>
+</html>

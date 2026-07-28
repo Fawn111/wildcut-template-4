@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cut — Wildcut</title>
+<meta name="description" content="One Wildcut cultivar.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans" data-nav="strains">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li><a href="strains.html" class="hover:text-acid transition">THE CUTS</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">CUT</li>
+    </ol>
+  </nav>  <div data-strain-head class="reveal pb-12"></div>
+  <div class="grid md:grid-cols-3 gap-4 pb-14">
+    <div class="rounded-xl border border-edge p-7"><h3 class="font-mono text-[11px] tracking-[0.14em] text-acid mb-4">TERPENES</h3>
+      <div data-s-terps class="flex flex-wrap gap-2"></div>
+      <p data-s-flavor class="text-[14px] text-ash mt-5 leading-relaxed"></p></div>
+    <div class="rounded-xl border border-edge p-7"><h3 class="font-mono text-[11px] tracking-[0.14em] text-acid mb-4">HOW IT LANDS</h3>
+      <div data-s-effects class="flex flex-wrap gap-2"></div>
+      <p class="text-2xs text-ash mt-5 leading-relaxed">Reported by buyers who bought it. Everyone is different and dose matters more than cultivar.</p></div>
+    <div class="rounded-xl border border-edge p-7"><h3 class="font-mono text-[11px] tracking-[0.14em] text-acid mb-4">NUMBERS</h3>
+      <dl class="space-y-3 text-[14px]">
+        <div class="flex justify-between gap-3"><dt class="text-ash">Lineage</dt><dd data-s-lin class="text-bone text-right"></dd></div>
+        <div class="flex justify-between"><dt class="text-ash">Type</dt><dd data-s-type class="text-bone"></dd></div>
+        <div class="flex justify-between"><dt class="text-ash">THC</dt><dd data-s-thc class="text-bone tabular-nums"></dd></div>
+        <div class="flex justify-between"><dt class="text-ash">CBD</dt><dd data-s-cbd class="text-bone tabular-nums"></dd></div>
+      </dl></div>
+  </div>
+  <section class="pb-20">
+    <h2 data-s-title class="font-display text-4xl mb-8">AVAILABLE NOW</h2>
+    <div data-shop-grid data-lock="strain:@s" data-page-size="8" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10"></div>
+  </section>
+
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script src="assets/js/shop.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var esc = WC.util.esc;
+  var s = WC.find.strain(WC.util.param('s')) || WC.strains[0];
+  var ty = WC.find.type(s.type);
+  document.title = s.name + ' — Wildcut';
+  document.querySelector('[data-strain-head]').innerHTML =
+    '<p class="font-mono text-[11px] tracking-[0.2em] mb-4" style="color:' + ty.hex + '">' + ty.name.toUpperCase() + ' &middot; ' + esc(s.lineage).toUpperCase() + '</p>' +
+    '<div class="grid lg:grid-cols-[1fr_260px] gap-10 items-end">' +
+      '<div><h1 class="font-display text-[15vw] sm:text-[84px] leading-[0.86] tracking-tight">' + esc(s.name).toUpperCase() + '</h1>' +
+      '<p class="text-[17px] text-ash mt-6 max-w-xl leading-relaxed">' + esc(s.note) + '</p>' +
+      '<div class="flex gap-10 mt-8">' +
+        '<div><p class="font-mono text-[11px] text-ash">THC</p><p class="font-display text-4xl mt-1" style="color:' + ty.hex + '">' + s.thc + '</p></div>' +
+        '<div><p class="font-mono text-[11px] text-ash">CBD</p><p class="font-display text-4xl text-bone mt-1">' + s.cbd + '</p></div>' +
+      '</div></div>' +
+      '<span class="hidden lg:grid place-items-center w-[260px] h-[260px] rounded-xl bg-bone overflow-hidden">' +
+        '<span class="w-full h-full grid place-items-center shot"><img src="' + s.img + '" alt="" class="w-[76%] h-[76%] object-contain"></span></span>' +
+    '</div>';
+  document.querySelector('[data-s-terps]').innerHTML = s.terpenes.map(function (t) {
+    return '<span class="px-3 py-1.5 rounded-full border border-edge font-mono text-[10px] tracking-wide text-ash">' + esc(t).toUpperCase() + '</span>'; }).join('');
+  document.querySelector('[data-s-effects]').innerHTML = s.effects.map(function (e) {
+    var m = WC.find.effect(e);
+    return '<a href="shop.html?effect=' + e + '" class="px-3 py-1.5 rounded-full border border-edge font-mono text-[10px] tracking-wide text-ash hover:border-acid hover:text-acid transition">' + esc(m ? m.name : e).toUpperCase() + '</a>'; }).join('');
+  document.querySelector('[data-s-flavor]').textContent = s.flavor;
+  document.querySelector('[data-s-lin]').textContent = s.lineage;
+  document.querySelector('[data-s-type]').textContent = ty.name;
+  document.querySelector('[data-s-thc]').textContent = s.thc;
+  document.querySelector('[data-s-cbd]').textContent = s.cbd;
+  document.querySelector('[data-s-title]').textContent = s.name.toUpperCase() + ' — AVAILABLE NOW';
+  if (WC.reveal) WC.reveal();
+});
+</script>
+</body>
+</html>

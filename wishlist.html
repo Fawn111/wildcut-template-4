@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saved — Wildcut</title>
+<meta name="description" content="Everything you have saved at Wildcut.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">SAVED</li>
+    </ol>
+  </nav>  <div class="flex flex-wrap items-end justify-between gap-5 pt-4 pb-10">
+    <h1 class="font-display text-[13vw] sm:text-[68px] leading-[0.86] tracking-tight">SAVED</h1>
+    <button type="button" data-clear-wish class="hidden h-11 px-5 rounded-full border border-edge text-[13px] font-bold hover:border-ember transition">Clear all</button>
+  </div>
+  <div data-wish-grid class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 pb-20"></div>
+
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var grid = document.querySelector('[data-wish-grid]');
+  var clr = document.querySelector('[data-clear-wish]');
+  function render() {
+    var list = WC.wish.items().map(WC.find.product).filter(Boolean);
+    clr.classList.toggle('hidden', !list.length);
+    grid.innerHTML = list.length ? list.map(WC.ui.card).join('')
+      : '<div class="col-span-full text-center py-24"><p class="font-display text-5xl mb-4">NOTHING SAVED</p>' +
+        '<p class="text-[15px] text-ash mb-9">Tap the heart on anything and it lands here.</p>' +
+        '<a href="shop.html" class="inline-flex h-14 px-8 items-center rounded-full bg-acid text-void text-[15px] font-bold">Browse the range</a></div>';
+    WC.wish.render();
+    if (WC.reveal) WC.reveal();
+  }
+  clr.addEventListener('click', function () { WC.util.store.set('wc_wish_v1', []); render(); WC.toast('Cleared'); });
+  document.addEventListener('wc:wish-change', render);
+  render();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview — Wildcut</title>
+<meta name="description" content="Overview at Wildcut">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans" data-account="dashboard">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li><a href="account-dashboard.html" class="hover:text-acid transition">ACCOUNT</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">OVERVIEW</li>
+    </ol>
+  </nav>  <h1 class="font-display text-[11vw] sm:text-[56px] leading-[0.86] tracking-tight pt-2 pb-10">OVERVIEW</h1>
+  <div class="grid lg:grid-cols-[260px_1fr] gap-10 pb-20">
+    <div id="wc-account-nav"></div>
+    <div>
+      <div class="grid sm:grid-cols-3 gap-4 mb-6">
+        <div class="rounded-xl border border-edge p-7"><p class="font-mono text-[10px] tracking-[0.14em] text-ash">ORDERS</p>
+          <p data-a-orders class="font-display text-5xl text-acid mt-2">0</p></div>
+        <div class="rounded-xl border border-edge p-7"><p class="font-mono text-[10px] tracking-[0.14em] text-ash">DROPS</p>
+          <p data-a-drops class="font-display text-5xl text-acid mt-2">0</p></div>
+        <div class="rounded-xl border border-edge p-7"><p class="font-mono text-[10px] tracking-[0.14em] text-ash">SAVED</p>
+          <p data-a-saved class="font-display text-5xl text-acid mt-2">0</p></div>
+      </div>
+      <a href="track-order.html" class="block rounded-xl border border-edge p-8 mb-6 hover:border-acid transition group">
+        <p class="font-mono text-[10px] tracking-[0.14em] text-acid">WC-48210</p>
+        <p class="font-display text-4xl mt-2 group-hover:text-acid transition-colors">IN TRANSIT</p>
+        <p class="text-[14px] text-ash mt-2">Arrives Thursday. Someone 21+ has to sign.</p></a>
+      <h2 class="font-display text-3xl mb-6">BUY IT AGAIN</h2>
+      <div data-grid="popular" data-limit="4" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10"></div>
+
+    </div>
+  </div>
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script src="assets/js/account.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var u = WC.session.user(); if (!u) return;
+  document.querySelector('[data-a-orders]').textContent = u.orders;
+  document.querySelector('[data-a-drops]').textContent = u.drops;
+  document.querySelector('[data-a-saved]').textContent = WC.wish.items().length;
+});
+</script>
+</body>
+</html>

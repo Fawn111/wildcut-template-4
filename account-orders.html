@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orders — Wildcut</title>
+<meta name="description" content="Orders at Wildcut">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans" data-account="orders">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li><a href="account-dashboard.html" class="hover:text-acid transition">ACCOUNT</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">ORDERS</li>
+    </ol>
+  </nav>  <h1 class="font-display text-[11vw] sm:text-[56px] leading-[0.86] tracking-tight pt-2 pb-10">ORDERS</h1>
+  <div class="grid lg:grid-cols-[260px_1fr] gap-10 pb-20">
+    <div id="wc-account-nav"></div>
+    <div>
+      <div data-order-list class="space-y-4"></div>
+    </div>
+  </div>
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script src="assets/js/account.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var host = document.querySelector('[data-order-list]'); if (!host) return;
+  var esc = WC.util.esc;
+  var ORDERS = [['WC-48210','In transit','014',['wildcut-og-3-5g','stonefruit-gummies']],
+                ['WC-47788','Delivered','013',['slow-burn-badder','high-noon-5pack','citrus-drops']],
+                ['WC-47102','Delivered','013',['wildcut-og-7g']],
+                ['WC-46554','Delivered','012',['off-cut-3-5g','nightshift-hash']]];
+  host.innerHTML = ORDERS.map(function (o) {
+    var items = o[3].map(WC.find.product).filter(Boolean);
+    var total = items.reduce(function (n, p) { return n + p.price; }, 0);
+    var live = o[1] === 'In transit';
+    return '<article class="rounded-xl border border-edge p-7">' +
+      '<div class="flex flex-wrap items-center justify-between gap-4 mb-5">' +
+        '<div><p class="font-mono text-[10px] tracking-wider text-ash">' + o[0] + ' &middot; DROP ' + o[2] + '</p>' +
+        '<p class="font-display text-3xl mt-1.5">' + o[1].toUpperCase() + '</p></div>' +
+        '<span class="px-3.5 py-1.5 rounded-full font-mono text-[10px] font-bold ' +
+          (live ? 'bg-acid text-void' : 'border border-edge text-ash') + '">' + (live ? 'ON THE WAY' : 'COMPLETE') + '</span></div>' +
+      '<div class="flex flex-wrap gap-2 mb-5">' + items.map(function (p) {
+        return '<a href="product.html?p=' + p.slug + '" class="flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full border border-edge hover:border-acid transition">' +
+          '<span class="w-8 h-8 rounded-full bg-bone grid place-items-center overflow-hidden shrink-0">' +
+          '<span class="w-full h-full grid place-items-center shot"><img src="' + p.img + '" alt="" class="w-[80%] h-[80%] object-contain"></span></span>' +
+          '<span class="text-2xs text-ash">' + esc(p.name) + '</span></a>';
+      }).join('') + '</div>' +
+      '<div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-edge">' +
+        '<p class="font-mono text-[11px] text-ash">TOTAL <span class="text-bone text-[14px]">' + WC.util.money(total) + '</span></p>' +
+        '<div class="flex gap-2">' +
+          '<a href="track-order.html" class="h-10 px-5 rounded-full border border-edge font-mono text-[10px] font-bold grid place-items-center hover:border-acid transition">TRACK</a>' +
+          '<button type="button" data-reorder="' + o[3].join(',') + '" class="h-10 px-5 rounded-full bg-acid text-void font-mono text-[10px] font-bold hover:bg-bone transition">ORDER AGAIN</button>' +
+        '</div></div></article>';
+  }).join('');
+
+  host.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-reorder]'); if (!b) return;
+    var slugs = b.getAttribute('data-reorder').split(','), added = 0;
+    slugs.forEach(function (s) {
+      var p = WC.find.product(s);
+      if (p && WC.session.available(p)) { WC.cart.add(s, 1); added++; }
+    });
+    /* Past orders often contain cuts from a closed drop. Say so rather than
+       silently dropping them from the bag. */
+    if (added < slugs.length) WC.toast((slugs.length - added) + ' from a closed drop', 'warn');
+  });
+});
+</script>
+</body>
+</html>

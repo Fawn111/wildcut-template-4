@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The cuts — Wildcut</title>
+<meta name="description" content="The six cultivars Wildcut grows.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans" data-nav="strains">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">THE CUTS</li>
+    </ol>
+  </nav>  <header class="reveal pt-4 pb-12 lg:pb-16">
+    <p class="font-mono text-[11px] tracking-[0.2em] text-acid mb-4">03 / CULTIVARS</p>
+    <h1 class="font-display text-[13vw] sm:text-[68px] lg:text-[84px] leading-[0.86] tracking-tight">THE CUTS</h1>
+    <p class="text-[16px] text-ash mt-6 max-w-xl leading-relaxed">Six cultivars, all grown by us. Two are our own crosses and one changes every season on purpose.</p>
+  </header>  <div class="flex flex-wrap gap-2 mb-10">
+    <button type="button" data-stype="" class="h-11 px-5 rounded-full bg-acid text-void text-[13px] font-bold">All six</button>
+    <button type="button" data-stype="indica" class="h-11 px-5 rounded-full border border-edge text-[13px] font-bold hover:border-acid transition">Indica</button>
+    <button type="button" data-stype="sativa" class="h-11 px-5 rounded-full border border-edge text-[13px] font-bold hover:border-acid transition">Sativa</button>
+    <button type="button" data-stype="hybrid" class="h-11 px-5 rounded-full border border-edge text-[13px] font-bold hover:border-acid transition">Hybrid</button>
+  </div>
+  <div data-strain-grid class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-20"></div>
+
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var esc = WC.util.esc, f = '';
+  function render() {
+    document.querySelector('[data-strain-grid]').innerHTML = (WC.strains || [])
+      .filter(function (s) { return !f || s.type === f; }).map(function (s) {
+      var ty = WC.find.type(s.type);
+      var n = WC.session.inStock((WC.products || []).filter(function (p) { return p.strain === s.slug; })).length;
+      return '<a href="strain.html?s=' + s.slug + '" class="reveal group flex flex-col rounded-xl border border-edge overflow-hidden hover:border-acid transition-colors">' +
+        '<span class="relative block bg-bone aspect-[5/4] grid place-items-center overflow-hidden">' +
+          '<span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full font-mono text-[10px] tracking-wide text-void" style="background:' + ty.hex + '">' + ty.name.toUpperCase() + '</span>' +
+          '<span class="w-full h-full grid place-items-center shot"><img src="' + s.img + '" alt="" loading="lazy" class="w-[74%] h-[74%] object-contain transition-transform duration-700 group-hover:scale-105"></span></span>' +
+        '<span class="block p-6 flex-1 flex flex-col">' +
+          '<span class="font-display text-3xl leading-none group-hover:text-acid transition-colors">' + esc(s.name).toUpperCase() + '</span>' +
+          '<span class="block font-mono text-[10px] text-ash mt-2.5">' + esc(s.lineage).toUpperCase() + '</span>' +
+          '<span class="block text-[14px] text-ash mt-4 leading-relaxed flex-1">' + esc(s.note) + '</span>' +
+          '<span class="flex gap-3 mt-5">' +
+            '<span class="flex-1 rounded-lg border border-edge px-3 py-2.5"><span class="block font-mono text-[10px] text-ash">THC</span>' +
+            '<span class="block text-[15px] font-bold text-bone tabular-nums">' + s.thc + '</span></span>' +
+            '<span class="flex-1 rounded-lg border border-edge px-3 py-2.5"><span class="block font-mono text-[10px] text-ash">IN STOCK</span>' +
+            '<span class="block text-[15px] font-bold ' + (n ? 'text-acid' : 'text-ash') + '">' + n + '</span></span></span>' +
+        '</span></a>';
+    }).join('');
+    if (WC.reveal) WC.reveal();
+  }
+  document.querySelectorAll('[data-stype]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      f = b.getAttribute('data-stype');
+      document.querySelectorAll('[data-stype]').forEach(function (x) {
+        var on = x === b;
+        x.className = 'h-11 px-5 rounded-full text-[13px] font-bold transition ' +
+          (on ? 'bg-acid text-void' : 'border border-edge hover:border-acid');
+      });
+      render();
+    });
+  });
+  render();
+});
+</script>
+</body>
+</html>

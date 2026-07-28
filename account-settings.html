@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — Wildcut</title>
+<meta name="description" content="Settings at Wildcut">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans" data-account="settings">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li><a href="account-dashboard.html" class="hover:text-acid transition">ACCOUNT</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">SETTINGS</li>
+    </ol>
+  </nav>  <h1 class="font-display text-[11vw] sm:text-[56px] leading-[0.86] tracking-tight pt-2 pb-10">SETTINGS</h1>
+  <div class="grid lg:grid-cols-[260px_1fr] gap-10 pb-20">
+    <div id="wc-account-nav"></div>
+    <div>
+      <form data-settings class="rounded-xl border border-edge p-8">
+        <p class="font-mono text-[11px] tracking-[0.14em] text-acid mb-6">YOUR DETAILS</p>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div><label for="sfn" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">FIRST</label>
+            <input id="sfn" type="text" class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+          <div><label for="sln" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">LAST</label>
+            <input id="sln" type="text" class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+          <div class="sm:col-span-2"><label for="sem" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">EMAIL</label>
+            <input id="sem" type="email" class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+        </div>
+        <button type="submit" class="h-13 py-4 px-8 mt-7 rounded-full bg-acid text-void text-sm font-bold hover:bg-bone transition">Save</button>
+      </form>
+      <div class="rounded-xl border border-edge p-8 mt-4">
+        <p class="font-mono text-[11px] tracking-[0.14em] text-acid mb-6">EMAIL</p>
+        <label class="flex items-start gap-3 cursor-pointer mb-5"><input type="checkbox" checked class="mt-1 w-4 h-4 rounded shrink-0">
+          <span><span class="block text-[14px] font-bold text-bone">Drop emails</span>
+          <span class="block text-2xs text-ash mt-1">One the morning each drop lands. This is the only thing we send.</span></span></label>
+        <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" checked class="mt-1 w-4 h-4 rounded shrink-0">
+          <span><span class="block text-[14px] font-bold text-bone">Order updates</span>
+          <span class="block text-2xs text-ash mt-1">Packed and shipped. Cannot be turned off.</span></span></label>
+      </div>
+      <div class="rounded-xl border border-edge p-8 mt-4">
+        <p class="font-display text-2xl mb-3">CLOSE ACCOUNT</p>
+        <p class="text-[14px] text-ash leading-relaxed mb-6">Deleted within thirty days. Order records are kept as long as regulation requires, which is not up to us.</p>
+        <button type="button" class="h-12 px-6 rounded-full border border-ember text-ember text-[13px] font-bold hover:bg-ember hover:text-bone transition">Close it</button>
+      </div>
+
+    </div>
+  </div>
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script src="assets/js/account.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var u = WC.session.user(); if (!u) return;
+  var p = u.name.split(' ');
+  document.getElementById('sfn').value = p[0] || '';
+  document.getElementById('sln').value = p.slice(1).join(' ');
+  document.getElementById('sem').value = u.email;
+  document.querySelector('[data-settings]').addEventListener('submit', function (e) {
+    e.preventDefault();
+    WC.session.signIn({ email: document.getElementById('sem').value,
+      name: (document.getElementById('sfn').value + ' ' + document.getElementById('sln').value).trim(),
+      orders: u.orders, drops: u.drops, since: u.since });
+    WC.toast('Saved');
+  });
+});
+</script>
+</body>
+</html>

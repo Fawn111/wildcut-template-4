@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search — Wildcut</title>
+<meta name="description" content="Search the Wildcut range.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">SEARCH</li>
+    </ol>
+  </nav>  <header class="pt-4 pb-10">
+    <p class="font-mono text-[11px] tracking-[0.2em] text-acid mb-4">SEARCH</p>
+    <h1 class="font-display text-[13vw] sm:text-[68px] leading-[0.86] tracking-tight">RESULTS FOR<br><span data-q-echo class="text-acid">EVERYTHING</span></h1>
+    <form action="search-results.html" class="flex gap-3 mt-8 max-w-lg">
+      <label for="q2" class="sr-only">Search</label>
+      <input id="q2" name="q" type="search" placeholder="Try a cut, a size, a type…" class="flex-1 h-13 py-4 px-6 rounded-full bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition">
+      <button type="submit" class="h-13 py-4 px-7 rounded-full bg-acid text-void text-sm font-bold shrink-0">Search</button>
+    </form>
+  </header>
+  <div class="grid lg:grid-cols-[240px_1fr] gap-10 pb-20">
+      <aside data-filter-panel class="hidden lg:block fixed lg:static inset-0 z-40 lg:z-auto bg-void lg:bg-transparent overflow-y-auto p-6 lg:p-0">
+        <div class="flex items-center justify-between mb-6 lg:hidden">
+          <span class="font-display text-2xl">FILTERS</span>
+          <button type="button" data-filter-toggle aria-label="Close" class="w-10 h-10 grid place-items-center rounded-full border border-edge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="space-y-7">
+          <label class="flex items-start gap-3 cursor-pointer pb-6 border-b border-edge">
+            <input type="checkbox" data-filter-live checked class="mt-1 w-4 h-4 rounded shrink-0">
+            <span><span class="block text-[13px] font-bold text-bone">Hide sold out</span>
+            <span class="block text-2xs text-ash mt-1 leading-relaxed">Past drops stay listed. Untick to see what we used to make.</span></span></label>
+          <div class="pb-6 border-b border-edge">
+            <h3 class="font-mono text-[11px] tracking-[0.14em] text-acid mb-4">RANGE</h3>
+            <div data-cat-filters class="space-y-2.5"></div></div>
+          <div class="pb-6 border-b border-edge">
+            <h3 class="font-mono text-[11px] tracking-[0.14em] text-acid mb-4">CUT</h3>
+            <div data-type-filters class="space-y-2.5"></div></div>
+          <div class="pb-6 border-b border-edge">
+            <h3 class="font-mono text-[11px] tracking-[0.14em] text-acid mb-4">HOW IT LANDS</h3>
+            <div data-effect-filters class="space-y-2.5"></div></div>
+          <div>
+            <h3 class="font-mono text-[11px] tracking-[0.14em] text-acid mb-4">PRICE</h3>
+            <label for="pmax" class="sr-only">Maximum price</label>
+            <input id="pmax" type="range" data-filter-price min="14" max="200" value="200" class="w-full accent-acid">
+            <p data-price-out class="font-mono text-[11px] text-ash mt-3">UP TO $200</p></div>
+        </div>
+      </aside>
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-4">
+            <button type="button" data-filter-toggle class="lg:hidden inline-flex items-center gap-2 h-11 px-5 rounded-full border border-edge text-[13px] font-bold">Filters</button>
+            <p data-result-count class="font-mono text-[11px] tracking-wider text-ash">0 CUTS</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <label for="sort" class="font-mono text-[10px] tracking-wider text-ash">SORT</label>
+            <select id="sort" data-sort class="h-11 px-4 pr-8 rounded-full bg-smoke border border-edge text-[13px] font-bold text-bone outline-none focus:border-acid">
+              <option value="relevance">Relevance</option>
+              <option value="popular">Most reviewed</option>
+              <option value="rating">Highest rated</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="thc">Strongest first</option>
+            </select>
+          </div>
+        </div>
+        <div class="hidden mb-6"><div data-chips class="flex flex-wrap gap-2"></div></div>
+        <div data-shop-grid data-page-size="12" class="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-10"></div>
+        <div class="text-center mt-12">
+          <button type="button" data-load-more class="hidden h-13 py-4 px-8 rounded-full border border-edge text-sm font-bold hover:border-acid transition">Show more</button>
+        </div>
+      </div>
+  </div>
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script src="assets/js/shop.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  function boxes(sel, list, name) {
+    var el = document.querySelector(sel); if (!el) return;
+    el.innerHTML = list.map(function (x) {
+      return '<label class="flex items-center gap-3 cursor-pointer group">' +
+        '<input type="checkbox" data-filter="' + name + '" value="' + x.slug + '" class="w-4 h-4 rounded shrink-0">' +
+        '<span class="text-[13px] text-ash group-hover:text-bone transition">' + x.name + '</span></label>';
+    }).join('');
+  }
+  boxes('[data-cat-filters]', WC.categories || [], 'category');
+  boxes('[data-type-filters]', WC.weedTypes || [], 'type');
+  boxes('[data-effect-filters]', WC.effects || [], 'effect');
+});
+</script>
+</body>
+</html>

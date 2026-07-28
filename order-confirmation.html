@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order placed — Wildcut</title>
+<meta name="description" content="Your Wildcut order is in.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">ORDER</li>
+    </ol>
+  </nav>  <div class="max-w-2xl py-16 pb-24">
+    <p class="font-mono text-[11px] tracking-[0.2em] text-acid mb-5">ORDER CONFIRMED</p>
+    <h1 class="font-display text-[15vw] sm:text-[84px] leading-[0.86] tracking-tight">THAT'S IN.</h1>
+    <p class="text-[17px] text-ash mt-7 leading-relaxed">We pack in the morning. You will get a tracking number the moment it leaves the farm, usually inside a working day.</p>
+    <div class="rounded-xl border border-edge p-8 mt-10">
+      <dl class="space-y-4 text-sm">
+        <div class="flex justify-between gap-4"><dt class="text-ash">Order</dt><dd class="font-mono text-bone">WC-48210</dd></div>
+        <div class="flex justify-between gap-4 pt-4 border-t border-edge"><dt class="text-ash">Drop</dt><dd data-oc-drop class="text-bone font-bold">014</dd></div>
+        <div class="flex justify-between gap-4 pt-4 border-t border-edge"><dt class="text-ash">Ships</dt><dd class="text-bone">Within one working day</dd></div>
+        <div class="flex justify-between gap-4 pt-4 border-t border-edge"><dt class="text-ash">Signature</dt><dd class="text-bone">21+ required</dd></div>
+      </dl>
+    </div>
+    <div class="flex flex-wrap gap-3 mt-9">
+      <a href="track-order.html" class="inline-flex h-14 px-8 items-center rounded-full bg-acid text-void text-[15px] font-bold hover:bg-bone transition">Track it</a>
+      <a href="shop.html" class="inline-flex h-14 px-8 items-center rounded-full border border-edge text-[15px] font-bold hover:border-acid transition">Keep shopping</a>
+    </div>
+  </div>
+
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var d = WC.session.current();
+  if (d) document.querySelector('[data-oc-drop]').textContent = d.id;
+});
+</script>
+</body>
+</html>

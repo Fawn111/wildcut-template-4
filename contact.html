@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Wildcut</title>
+<meta name="description" content="Get in touch with Wildcut.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans" data-nav="contact">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">CONTACT</li>
+    </ol>
+  </nav>  <header class="reveal pt-4 pb-12 lg:pb-16">
+    <p class="font-mono text-[11px] tracking-[0.2em] text-acid mb-4">10 / SAY HELLO</p>
+    <h1 class="font-display text-[13vw] sm:text-[68px] lg:text-[84px] leading-[0.86] tracking-tight">TALK TO<br>A PERSON.</h1>
+    <p class="text-[16px] text-ash mt-6 max-w-xl leading-relaxed">Four of us, one inbox. Usually answered inside a day.</p>
+  </header>  <div class="grid lg:grid-cols-[1fr_320px] gap-12 pb-20">
+    <form data-contact class="rounded-xl border border-edge p-8">
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div><label for="cname" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">NAME</label>
+          <input id="cname" type="text" required class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+        <div><label for="cmail" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">EMAIL</label>
+          <input id="cmail" type="email" required placeholder="you@email.com" class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+        <div class="sm:col-span-2"><label for="ctopic" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">WHAT ABOUT</label>
+          <select id="ctopic" class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition">
+            <option>An order</option><option>Stocking Wildcut</option><option>The farm</option>
+            <option>Press</option><option>Working here</option><option>Something else</option></select></div>
+        <div class="sm:col-span-2"><label for="cmsg" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">MESSAGE</label>
+          <textarea id="cmsg" rows="7" required class="w-full p-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition resize-y"></textarea></div>
+      </div>
+      <button type="submit" class="w-full sm:w-auto h-13 py-4 px-8 mt-7 rounded-full bg-acid text-void text-sm font-bold hover:bg-bone transition">Send it</button>
+      <p class="text-2xs text-ash mt-4">We cannot give medical advice and we will not pretend to. For anything health-related, talk to a doctor.</p>
+    </form>
+    <aside class="space-y-4">
+      <div class="rounded-xl border border-edge p-7">
+        <p class="font-mono text-[10px] tracking-[0.14em] text-acid mb-3">DIRECT</p>
+        <p class="text-[15px] text-bone leading-relaxed">hello@wildcut.example<br>trade@wildcut.example<br>press@wildcut.example</p></div>
+      <div class="rounded-xl border border-edge p-7">
+        <p class="font-mono text-[10px] tracking-[0.14em] text-acid mb-3">THE FARM</p>
+        <p class="text-[15px] text-bone leading-relaxed">Not open to visitors, sorry &mdash; it is a working field and a licensing headache.</p></div>
+    </aside>
+  </div>
+
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var f = document.querySelector('[data-contact]');
+  if (f) f.addEventListener('submit', function (e) { e.preventDefault(); f.reset(); WC.toast('Sent — we will reply within a day'); });
+});
+</script>
+</body>
+</html>

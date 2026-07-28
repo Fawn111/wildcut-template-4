@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal — Wildcut</title>
+<meta name="description" content="From the Wildcut journal.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans" data-nav="journal">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li><a href="blog.html" class="hover:text-acid transition">JOURNAL</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">ARTICLE</li>
+    </ol>
+  </nav>  <article class="max-w-3xl pb-16">
+    <p data-b-cat class="font-mono text-[11px] tracking-[0.2em] text-acid mb-5">PROCESS</p>
+    <h1 data-b-title class="font-display text-[11vw] sm:text-[58px] leading-[0.9] tracking-tight">ARTICLE</h1>
+    <p data-b-meta class="font-mono text-[10px] tracking-wider text-ash mt-6"></p>
+    <img data-b-img src="assets/img/post-1.jpg" alt="" class="w-full aspect-[16/9] object-cover rounded-xl my-10 grayscale">
+    <div data-b-body></div>
+    <div class="rounded-xl border border-edge p-8 mt-14">
+      <p class="font-display text-2xl mb-3">GET THE NEXT DROP</p>
+      <p class="text-[15px] text-ash leading-relaxed mb-6">One email the morning it lands. Nothing else.</p>
+      <form data-newsletter class="flex gap-2 max-w-md">
+        <label for="bp-email" class="sr-only">Email</label>
+        <input id="bp-email" type="email" required placeholder="you@email.com" class="flex-1 h-12 px-5 rounded-full bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition">
+        <button type="submit" class="h-12 px-6 rounded-full bg-acid text-void text-sm font-bold shrink-0">Join</button>
+      </form>
+    </div>
+  </article>
+  <section class="max-w-3xl pb-20">
+    <h2 class="font-display text-3xl mb-7">MORE</h2>
+    <div data-b-more class="grid sm:grid-cols-3 gap-6"></div>
+  </section>
+
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var esc = WC.util.esc;
+  var p = WC.find.post(WC.util.param('p')) || WC.posts[0];
+  var M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var d = p.date.split('-');
+  document.title = p.title + ' — Wildcut';
+  document.querySelector('[data-b-cat]').textContent = p.cat.toUpperCase();
+  document.querySelector('[data-b-title]').textContent = p.title.toUpperCase();
+  document.querySelector('[data-b-meta]').textContent = d[2] + ' ' + M[+d[1] - 1] + ' ' + d[0] + ' · ' + p.read.toUpperCase();
+  document.querySelector('[data-b-img]').src = p.img;
+
+  var BODY = {
+    'why-we-hang-dry': [['', p.excerpt],
+      ['The industry standard', 'Five days, forced air, often with heat. It works, it is fast, and it costs almost nothing in drying-room space. Most of what you buy was dried this way.'],
+      ['What nine extra days buy', 'Chlorophyll breaks down slowly. Rush it and you get that grassy, hay-like note that people mistake for the strain. Take fourteen days at 60 and 60 and it goes away entirely.'],
+      ['', 'Terpenes are volatile. Every degree of heat and every hour of forced air moves some of them out of the flower and into the room. Slow and cool keeps them where you want them.'],
+      ['What it costs us', 'Nine extra days of room per harvest, which is roughly a third of our annual drying capacity. That is the honest number, and it is why this is not standard practice.']],
+    'fresh-frozen': [['', p.excerpt],
+      ['The window', 'Terpene loss starts the moment the plant is cut. For live resin the material has to be frozen inside about an hour, which means the freezer is at the edge of the field, not back at a facility.'],
+      ['Why the press matters less', 'Everyone obsesses over press temperature and plate pressure. Those matter, but they cannot add back what was lost between cutting and freezing. The material decides the ceiling; the press just decides how close you get.'],
+      ['Cold and slow', 'We press at the low end and accept the lower yield. Hotter presses give more grams and a flatter product.']],
+    'reading-our-coa': [['', p.excerpt],
+      ['Potency is the boring number', 'It tells you almost nothing about how something will feel. We publish it because it is required and because people look for it, not because it is useful.'],
+      ['The panel that matters', 'Pesticides, residual solvents, heavy metals, microbials, mycotoxins. Every one should read ND or PASS. A blank is not a pass &mdash; it means the test was not run.'],
+      ['Check the batch', 'The batch number on the sheet has to match the one on the jar. A COA for a different batch is not a COA for what you are holding.']],
+    'the-phenohunt': [['', p.excerpt],
+      ['Eleven hunts', 'Slow Burn is Wildcut OG crossed with High Noon. We ran eleven phenohunts across four years before anything was stable enough to name.'],
+      ['What stable means', 'Grow a hundred plants from seed and get a hundred slightly different plants. Stable means the variation is small enough that Drop 014 tastes like Drop 013.'],
+      ['Why bother', 'Because buying a cut means growing what everyone else is growing. The only way to have something nobody else has is to make it.']],
+    'small-batch-means': [['', p.excerpt],
+      ['Our number', 'Under 40 pounds per cultivar per year. That is the whole definition and we will publish it every time someone asks.'],
+      ['Why nobody defines it', 'Because the phrase does more work undefined. It sounds like care and commits to nothing.'],
+      ['The trade', 'Small batch means running out. If a brand says small batch and has never once been out of stock, one of those two things is not true.']],
+    'storing-it-right': [['', p.excerpt],
+      ['The four enemies', 'Light, heat, air and humidity, roughly in that order. UV degrades cannabinoids fastest, heat drives off terpenes, air oxidises what is left.'],
+      ['What actually works', 'An airtight glass jar in a drawer. Glass because plastic holds static and strips trichomes. A drawer because it is dark and stable.'],
+      ['Do not refrigerate', 'Cold makes trichomes brittle and they snap off with handling. The freezer is worse.']]
+  };
+  document.querySelector('[data-b-body]').innerHTML = (BODY[p.slug] || [['', p.excerpt]]).map(function (b) {
+    return (b[0] ? '<h2 class="font-display text-3xl mt-12 mb-5">' + esc(b[0]).toUpperCase() + '</h2>' : '') +
+      '<p class="text-[17px] text-ash leading-[1.8] mb-6">' + esc(b[1]) + '</p>';
+  }).join('');
+
+  document.querySelector('[data-b-more]').innerHTML = (WC.posts || [])
+    .filter(function (x) { return x.slug !== p.slug; }).slice(0, 3).map(function (x) {
+      return '<a href="blog-post.html?p=' + x.slug + '" class="group block">' +
+        '<span class="block rounded-lg overflow-hidden mb-3 bg-smoke">' +
+          '<img src="' + x.img + '" alt="" loading="lazy" class="w-full aspect-[4/3] object-cover grayscale group-hover:grayscale-0 transition-all duration-500"></span>' +
+        '<span class="block text-[14px] font-bold leading-snug clamp-2 group-hover:text-acid transition">' + esc(x.title) + '</span></a>';
+    }).join('');
+});
+</script>
+</body>
+</html>

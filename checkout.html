@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Wildcut</title>
+<meta name="description" content="Check out from Wildcut.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li><a href="cart.html" class="hover:text-acid transition">BAG</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li class="text-bone">CHECKOUT</li>
+    </ol>
+  </nav>  <h1 class="font-display text-[13vw] sm:text-[68px] leading-[0.86] tracking-tight pt-4 pb-10">CHECKOUT</h1>
+  <div class="grid lg:grid-cols-[1fr_360px] gap-10 pb-20">
+    <form data-checkout class="space-y-4">
+      <section class="rounded-xl border border-edge p-8">
+        <p class="font-mono text-[11px] tracking-[0.14em] text-acid mb-5">01 / WHERE IT GOES</p>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div><label for="fname" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">FIRST NAME</label>
+            <input id="fname" type="text" required class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+          <div><label for="lname" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">LAST NAME</label>
+            <input id="lname" type="text" required class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+          <div><label for="email" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">EMAIL</label>
+            <input id="email" type="email" required placeholder="you@email.com" class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+          <div><label for="phone" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">MOBILE</label>
+            <input id="phone" type="tel" required class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+          <div class="sm:col-span-2"><label for="street" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">ADDRESS</label>
+            <input id="street" type="text" required class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+          <div><label for="city" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">CITY</label>
+            <input id="city" type="text" required class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+          <div><label for="zip" class="block font-mono text-[10px] tracking-[0.14em] text-ash mb-2">ZIP</label>
+            <input id="zip" type="text" required class="w-full h-13 py-4 px-5 rounded-lg bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition"></div>
+        </div>
+      </section>
+      <section class="rounded-xl border border-edge p-8">
+        <p class="font-mono text-[11px] tracking-[0.14em] text-acid mb-5">02 / DELIVERY</p>
+        <div class="rounded-lg bg-smoke p-5">
+          <p class="text-[14px] font-bold text-bone">Tracked, ships within a working day</p>
+          <p class="text-2xs text-ash mt-2 leading-relaxed">Someone 21 or over has to sign. Not a neighbour, not a doorstep. That is the law, not our preference.</p>
+        </div>
+      </section>
+      <section class="rounded-xl border border-edge p-8">
+        <p class="font-mono text-[11px] tracking-[0.14em] text-acid mb-5">03 / PAYMENT</p>
+        <p class="text-[15px] text-ash leading-relaxed mb-5">Federal banking rules mean no credit cards anywhere in this industry. Debit and ACH only.</p>
+        <div class="space-y-2.5">
+          <label class="flex items-center gap-3 p-5 rounded-lg border border-edge cursor-pointer has-[:checked]:border-acid transition">
+            <input type="radio" name="pay" value="debit" checked class="w-4 h-4"><span class="text-sm font-bold text-bone">Debit card</span></label>
+          <label class="flex items-center gap-3 p-5 rounded-lg border border-edge cursor-pointer has-[:checked]:border-acid transition">
+            <input type="radio" name="pay" value="ach" class="w-4 h-4"><span class="text-sm font-bold text-bone">Bank transfer (ACH)</span></label>
+        </div>
+        <label class="flex items-start gap-3 mt-6 text-[14px] cursor-pointer">
+          <input type="checkbox" required class="mt-1 w-4 h-4 rounded shrink-0">
+          <span class="text-ash leading-relaxed">I am 21 or over and someone 21+ will be there to sign.</span></label>
+        <button type="submit" class="w-full h-14 mt-7 rounded-full bg-acid text-void text-[15px] font-bold hover:bg-bone transition">Place the order</button>
+      </section>
+    </form>
+    <aside class="lg:sticky lg:top-28 lg:self-start">
+      <div class="rounded-xl border border-edge p-7">
+        <p class="font-display text-2xl mb-6">YOUR ORDER</p>
+        <div data-cart-lines class="max-h-[320px] overflow-y-auto -mx-1 px-1"></div>
+        <dl class="space-y-3 text-sm text-ash mt-5 pt-5 border-t border-edge">
+          <div class="flex justify-between"><dt>Subtotal</dt><dd data-cart-subtotal class="text-bone font-bold">$0</dd></div>
+          <div class="flex justify-between"><dt>Shipping</dt><dd data-cart-ship class="text-bone font-bold">Free</dd></div>
+          <div class="flex justify-between pt-4 border-t border-edge text-lg"><dt class="text-bone font-bold">Total</dt><dd data-cart-total class="text-acid font-bold">$0</dd></div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script>
+document.addEventListener('wc:ready', function () {
+  var $ = WC.util.$;
+  var u = WC.session.user();
+  if (u) {
+    var parts = u.name.split(' ');
+    if ($('#fname')) $('#fname').value = parts[0] || '';
+    if ($('#lname')) $('#lname').value = parts.slice(1).join(' ');
+    if ($('#email')) $('#email').value = u.email;
+  }
+  var f = $('[data-checkout]');
+  if (f) f.addEventListener('submit', function (e) {
+    e.preventDefault(); WC.cart.clear(); location.href = 'order-confirmation.html';
+  });
+});
+</script>
+</body>
+</html>

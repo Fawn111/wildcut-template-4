@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Wildcut</title>
+<meta name="description" content="A Wildcut cut.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/custom.css?v=1">
+</head>
+
+<body class="bg-void text-bone font-sans" data-nav="shop">
+
+<div id="wc-top"></div>
+<main class="max-w-shell mx-auto px-5 lg:px-8">
+  <nav aria-label="Breadcrumb" class="py-6">
+    <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-wider text-ash">
+      <li><a href="index.html" class="hover:text-acid transition">HOME</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li><a href="shop.html" class="hover:text-acid transition">SHOP</a></li>
+      <li aria-hidden="true" class="text-edge">/</li>
+      <li data-p-crumb class="text-bone">PRODUCT</li>
+    </ol>
+  </nav>  <div data-product-scope class="grid lg:grid-cols-[minmax(0,480px)_1fr] gap-12 lg:gap-16 pb-20">
+
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <div class="rounded-xl bg-bone aspect-square grid place-items-center overflow-hidden">
+        <span class="w-full h-full grid place-items-center shot">
+          <img data-p-main src="assets/img/p-flower-1.avif" alt="" class="w-[80%] h-[80%] object-contain"></span>
+      </div>
+      <div data-p-thumbs class="flex gap-2.5 mt-3"></div>
+    </div>
+
+    <div>
+      <p data-p-drop class="font-mono text-[11px] tracking-[0.2em] text-acid mb-4">DROP 014</p>
+      <h1 data-p-name class="font-display text-[13vw] sm:text-[60px] leading-[0.88] tracking-tight">PRODUCT</h1>
+
+      <div class="flex flex-wrap items-center gap-4 mt-5">
+        <span class="flex items-center gap-2"><span data-p-stars class="flex gap-0.5"></span>
+          <span data-p-rating class="text-[13px] font-bold text-bone">0</span>
+          <a href="#reviews" data-p-reviews class="text-[13px] text-ash hover:text-acid underline">0 reviews</a></span>
+        <span data-p-type class="px-3 py-1 rounded-full border font-mono text-[10px] tracking-wide">TYPE</span>
+      </div>
+
+      <div class="flex flex-wrap items-end gap-4 mt-8">
+        <span data-p-price class="font-display text-[56px] leading-none text-acid tabular-nums">$0</span>
+        <span data-p-size class="text-[15px] text-ash mb-2"></span>
+        <span data-p-was class="hidden text-[16px] text-ash line-through tabular-nums mb-2">$0</span>
+        <span data-p-save class="hidden font-mono text-[11px] text-ember mb-3">Save $0</span>
+      </div>
+
+      <p data-p-stock class="text-[14px] mt-5"></p>
+
+      <div data-p-gone class="hidden rounded-xl border border-edge p-6 mt-6">
+        <p class="font-display text-2xl text-bone">MISSED IT.</p>
+        <p class="text-[14px] text-ash mt-2 leading-relaxed">This one is gone and we do not restock. Get on the list and you will know the morning the next drop lands.</p>
+        <form data-newsletter class="flex gap-2 mt-5">
+          <label for="gone-email" class="sr-only">Email</label>
+          <input id="gone-email" type="email" required placeholder="you@email.com" class="flex-1 h-12 px-5 rounded-full bg-smoke border border-edge text-bone text-sm outline-none focus:border-acid transition">
+          <button type="submit" class="h-12 px-6 rounded-full bg-acid text-void text-sm font-bold shrink-0">Join</button>
+        </form>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mt-8 max-w-md">
+        <div class="rounded-xl border border-edge p-5">
+          <p class="font-mono text-[10px] tracking-[0.14em] text-ash">THC</p>
+          <p data-p-thc class="font-display text-4xl text-bone mt-1.5">0%</p>
+          <div class="meter mt-4"><span data-p-thc-bar style="width:0%;background:#A8FF3E"></span></div></div>
+        <div class="rounded-xl border border-edge p-5">
+          <p class="font-mono text-[10px] tracking-[0.14em] text-ash">CBD</p>
+          <p data-p-cbd class="font-display text-4xl text-bone mt-1.5">0%</p></div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 mt-8">
+        <button type="button" data-add="x" class="flex-1 min-w-[200px] h-14 rounded-full bg-acid text-void text-[15px] font-bold hover:bg-bone transition">Add to bag</button>
+        <button type="button" data-wish="x" aria-label="Save" class="w-14 h-14 grid place-items-center rounded-full border border-edge text-ash hover:text-acid transition">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+      </div>
+
+      <p data-p-desc class="text-[16px] text-ash leading-relaxed mt-9 max-w-xl"></p>
+      <div data-p-tags class="flex flex-wrap gap-2 mt-6"></div>
+
+      <div data-p-strain-wrap class="mt-8">
+        <a data-p-strain href="strains.html" class="inline-flex items-center gap-2 font-mono text-[11px] tracking-wider text-acid hover:gap-3 transition-all">READ ABOUT THIS CUT
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <div data-tabs class="mt-12">
+        <div role="tablist" class="flex gap-8 border-b border-edge">
+          <button role="tab" data-tab="specs" aria-selected="true" class="pb-4 -mb-px border-b-2 border-acid text-acid font-mono text-[11px] tracking-wider">SPECS</button>
+          <button role="tab" data-tab="lab" aria-selected="false" class="pb-4 -mb-px border-b-2 border-transparent text-ash font-mono text-[11px] tracking-wider">LAB</button>
+          <button role="tab" data-tab="ship" aria-selected="false" class="pb-4 -mb-px border-b-2 border-transparent text-ash font-mono text-[11px] tracking-wider">SHIPPING</button>
+        </div>
+        <div data-tab-panel="specs" class="pt-6 max-w-lg"><dl data-p-specs></dl></div>
+        <div data-tab-panel="lab" hidden class="pt-6 max-w-lg">
+          <p class="text-[15px] text-ash leading-relaxed">Every batch goes to an independent lab for potency, pesticides, residual solvents, heavy metals, microbials and mycotoxins. If a panel comes back outside limits the batch does not ship and we absorb it.</p>
+          <a href="lab-results.html" class="inline-flex items-center gap-2 h-12 px-6 mt-6 rounded-full border border-edge text-[13px] font-bold hover:border-acid transition">Every COA
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div data-tab-panel="ship" hidden class="pt-6 max-w-lg">
+          <p class="text-[15px] text-ash leading-relaxed">Ships within one working day, tracked. Free over $150. Someone 21 or over has to sign for it &mdash; we cannot leave it on a doorstep and neither can the courier.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="pb-16">
+    <h2 class="font-display text-4xl mb-8">MORE FROM THIS RANGE</h2>
+    <div data-p-related class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10"></div>
+  </section>
+
+  <section class="pb-20">
+    <h2 class="font-display text-4xl mb-8">RECENTLY VIEWED</h2>
+    <div data-p-seen class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10"></div>
+  </section>
+
+</main>
+<div id="wc-bottom"></div>
+
+<script src="assets/js/products.js?v=1"></script>
+<script src="assets/js/session.js?v=1"></script>
+<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+<script src="assets/js/product.js?v=1"></script>
+</body>
+</html>
