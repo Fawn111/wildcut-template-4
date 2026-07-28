@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# vercel
+.vercel
+
+# node, if a build step is ever added
+node_modules/
